@@ -8,13 +8,13 @@ const queueChapter: Chapter = {
   level: '基础',
   accent: 'sky',
   minutes: 22,
-  tagline: '先进先出，让任务按到达顺序流动。',
+  tagline: '先进先出（FIFO）的线性结构。',
   summary:
-    '掌握 FIFO、循环队列与双端队列，理解 Python 为什么应该用 deque 而不是 list 来做队列。',
+    '掌握 FIFO、循环队列与双端队列，练习 Python deque 的用法。',
   definition: {
-    lead: '队列在一端进、另一端出：最早到达的元素最先离开。它像排队买咖啡，先来的人先被服务，秩序就是它的价值。',
+    lead: '队列在一端进、另一端出：最早到达的元素最先离开。入队在队尾，出队在队头。',
     blocks: [
-      { type: 'h', text: '一句话模型' },
+      { type: 'h', text: '基本模型' },
       {
         type: 'p',
         text: '队列是**先进先出（FIFO, First In First Out）**的线性结构。入队在队尾，出队在队头。它天然适合处理「按到达顺序、逐层展开」的问题。',

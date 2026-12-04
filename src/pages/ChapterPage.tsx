@@ -86,7 +86,7 @@ function ChapterHeader({
 
       <nav className="relative flex items-center gap-2 font-mono text-[9px] tracking-[0.06em] text-mist-600">
         <a href="#/" className="transition-colors hover:text-mist-300">
-          学习路径
+          章节
         </a>
         <span className="text-mist-600/60">/</span>
         <span className="text-mist-400">
@@ -101,15 +101,15 @@ function ChapterHeader({
               className="eyebrow"
               style={{ color }}
             >
-              CHAPTER {chapter.number}
+              第 {chapter.number} 章
             </span>
             <span className="h-2.5 w-px bg-white/10" />
             <span className="chip">{chapter.level}</span>
             <span className="chip">
-              <Clock size={9} /> {chapter.minutes} MIN
+              <Clock size={9} /> 约 {chapter.minutes} 分钟
             </span>
             <span className="chip">
-              <ListChecks size={9} /> {chapter.exercises.length} EXERCISES
+              <ListChecks size={9} /> {chapter.exercises.length} 道练习
             </span>
           </div>
           <h1 className="display mt-3 text-[38px] leading-[1.1] text-mist-50 sm:text-[46px]">
@@ -143,7 +143,7 @@ function ChapterHeader({
           aria-current={tab === 'learn' ? 'page' : undefined}
         >
           <BookOpen size={14} className={tab === 'learn' ? 'text-[var(--accent)]' : ''} />
-          概念与应用
+          学习
           {tab === 'learn' && (
             <span
               className="absolute inset-x-2 -bottom-px h-[2px] rounded-full"
@@ -158,7 +158,7 @@ function ChapterHeader({
           aria-current={tab === 'practice' ? 'page' : undefined}
         >
           <Code2 size={14} className={tab === 'practice' ? 'text-[var(--accent)]' : ''} />
-          练习场
+          练习
           <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 font-mono text-[8px] text-mist-500">
             {chapter.exercises.length}
           </span>
@@ -171,7 +171,7 @@ function ChapterHeader({
         </a>
         <span className="ml-auto hidden items-center gap-2 pb-1 pr-1 font-mono text-[9px] text-mist-600 sm:flex">
           <span style={{ color }}>●</span>
-          {done}/{chapter.exercises.length} COMPLETE
+          {done}/{chapter.exercises.length} 已完成
         </span>
       </div>
       {exerciseIndex !== null && tab === 'practice' && (
@@ -203,9 +203,9 @@ function LearnView({ chapter }: { chapter: Chapter }) {
         </section>
 
         <section className="mt-12">
-          <SectionHeading index="02" title="它出现在哪里" />
+          <SectionHeading index="02" title="应用场景" />
           <p className="mt-4 text-[12.5px] leading-relaxed text-mist-500">
-            数据结构的价值不在考试里，而在你每天使用的软件里。下面三个场景，都能用这一章的结构解释。
+            下面三个场景会用到这一章的结构。
           </p>
           <div className="mt-5 space-y-2.5">
             {chapter.applications.map((application, index) => (
@@ -241,7 +241,7 @@ function LearnView({ chapter }: { chapter: Chapter }) {
         </section>
 
         <section className="mt-12">
-          <SectionHeading index="03" title="容易踩的坑" />
+          <SectionHeading index="03" title="常见错误" />
           <div className="mt-5 space-y-2">
             {chapter.pitfalls.map((pitfall, index) => (
               <div
@@ -269,20 +269,20 @@ function LearnView({ chapter }: { chapter: Chapter }) {
             <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="eyebrow" style={{ color }}>
-                  READY TO CODE
+                  开始练习
                 </div>
                 <h3 className="mt-2 text-[17px] font-medium text-mist-100">
-                  把「{chapter.title}」亲手写一遍
+                  练习{chapter.title}
                 </h3>
                 <p className="mt-1.5 max-w-[420px] text-[11.5px] leading-relaxed text-mist-500">
-                  {chapter.exercises.length} 道练习，从热身到挑战。代码直接在浏览器里运行，全部通过后自动记录进度。
+                  本章共有 {chapter.exercises.length} 道练习，代码可以直接在浏览器里运行；全部通过后会记录进度。
                 </p>
               </div>
               <a
                 href={`#/chapter/${chapter.id}/practice`}
                 className="btn btn-primary shrink-0"
               >
-                进入练习场
+                开始练习
                 <ArrowRight size={14} />
               </a>
             </div>
@@ -304,7 +304,7 @@ function LearnView({ chapter }: { chapter: Chapter }) {
         <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4">
           <div className="flex items-center justify-between">
             <span className="eyebrow">复杂度速览</span>
-            <span className="font-mono text-[8px] text-mist-600">AVERAGE</span>
+            <span className="font-mono text-[8px] text-mist-600">平均</span>
           </div>
           <div className="mt-2.5">
             {chapter.complexity.map((row) => (
@@ -365,7 +365,7 @@ function ChapterFooterNav({ chapter }: { chapter: Chapter }) {
           <ArrowLeft size={14} className="text-mist-500 transition-transform group-hover:-translate-x-0.5" />
           <div>
             <div className="font-mono text-[8px] uppercase tracking-[0.14em] text-mist-600">
-              PREVIOUS · {previous.number}
+              上一章 · {previous.number}
             </div>
             <div className="mt-0.5 text-[12.5px] text-mist-200">{previous.title}</div>
           </div>
@@ -380,7 +380,7 @@ function ChapterFooterNav({ chapter }: { chapter: Chapter }) {
         >
           <div>
             <div className="font-mono text-[8px] uppercase tracking-[0.14em] text-mist-600">
-              NEXT · {next.number}
+              下一章 · {next.number}
             </div>
             <div className="mt-0.5 text-[12.5px] text-mist-200">{next.title}</div>
           </div>
@@ -393,7 +393,7 @@ function ChapterFooterNav({ chapter }: { chapter: Chapter }) {
         >
           <div>
             <div className="font-mono text-[8px] uppercase tracking-[0.14em] text-mint/60">
-              ALL CHAPTERS DONE
+              已完成全部章节
             </div>
             <div className="mt-0.5 text-[12.5px] text-mist-200">查看复杂度速查表</div>
           </div>
@@ -428,11 +428,11 @@ export function ChapterPage({
   if (!chapter) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
-        <div className="font-mono text-[10px] tracking-[0.18em] text-mist-600">404 / CHAPTER</div>
+        <div className="font-mono text-[10px] tracking-[0.18em] text-mist-600">404</div>
         <h1 className="display mt-3 text-[30px] text-mist-100">没有找到这个章节</h1>
-        <p className="mt-2 text-[13px] text-mist-500">它可能被移动或重命名了。</p>
+        <p className="mt-2 text-[13px] text-mist-500">章节可能已被移动或删除。</p>
         <a href="#/" className="btn btn-primary mt-6">
-          回到学习路径
+          返回章节列表
         </a>
       </div>
     );

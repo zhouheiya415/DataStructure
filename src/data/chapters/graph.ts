@@ -8,11 +8,11 @@ const graphChapter: Chapter = {
   level: '进阶',
   accent: 'sky',
   minutes: 30,
-  tagline: '用节点和边，描述万物之间的连接。',
+  tagline: '由顶点和边组成的结构。',
   summary:
-    '掌握邻接表、BFS / DFS、连通性与拓扑排序，建立「把关系建模成图」的直觉。',
+    '练习邻接表、BFS / DFS、连通性与拓扑排序。',
   definition: {
-    lead: '图由顶点（vertex）和边（edge）组成，用来描述对象之间的关系：谁认识谁、哪座城市通向哪座城市、哪个任务依赖哪个任务。',
+    lead: '图由顶点（vertex）和边（edge）组成，用来描述对象之间的关系，例如社交关系、道路连接或任务依赖。',
     blocks: [
       { type: 'h', text: '先分清图的类型' },
       {

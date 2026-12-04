@@ -60,7 +60,7 @@ function HeroVisual() {
           <span className="font-mono text-[9px] text-mist-500">playground.py</span>
           <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-mint/15 bg-mint/[0.05] px-2 py-0.5 font-mono text-[8px] text-mint/80">
             <span className="h-1 w-1 rounded-full bg-mint" />
-            runtime ready
+            Python 就绪
           </span>
         </div>
 
@@ -80,9 +80,9 @@ function HeroVisual() {
         <div className="mt-2 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
           <div className="mb-2 flex items-center justify-between">
             <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-mist-600">
-              linked list · memory view
+              链表 · 内存视图
             </span>
-            <span className="font-mono text-[8px] text-violet/80">3 nodes</span>
+            <span className="font-mono text-[8px] text-violet/80">3 个节点</span>
           </div>
           <div className="flex items-center">
             {[12, 7, 24].map((value, index) => (
@@ -111,15 +111,15 @@ function HeroVisual() {
             <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-mint text-[#06130d]">
               <Check size={8} strokeWidth={3} />
             </span>
-            4 / 4 tests passed
+            测试 4 / 4 通过
           </span>
-          <span className="font-mono text-[8px] text-mist-600">python 3.12 · wasm</span>
+          <span className="font-mono text-[8px] text-mist-600">Python 3.12 · WASM</span>
         </div>
       </div>
 
       <div className="absolute -right-4 -top-3 hidden rotate-2 rounded-lg border border-mint/20 bg-[#0d1714]/95 px-3 py-2 shadow-panel backdrop-blur sm:block">
         <div className="font-mono text-[8px] uppercase tracking-[0.14em] text-mist-500">
-          access
+          访问
         </div>
         <div className="mt-0.5 font-mono text-[11px] text-mint">array[i] → O(1)</div>
       </div>
@@ -148,13 +148,13 @@ export function HomePage() {
               PYTHON × DATA STRUCTURES
             </div>
             <h1 className="display mt-5 text-balance text-[42px] leading-[1.06] text-mist-50 sm:text-[56px] lg:text-[64px]">
-              把数据结构
+              用 Python
               <br />
-              <span className="text-mint">写进肌肉记忆。</span>
+              <span className="text-mint">练习数据结构。</span>
             </h1>
             <p className="mt-5 max-w-[540px] text-[14.5px] leading-[1.95] text-mist-400 sm:text-[15.5px]">
-              10 个章节，从数组到并查集。先看懂模型，再在浏览器里直接写 Python、跑测试。
-              每一个数据结构都有可交互的演示，每一道练习都有逐条用例反馈。
+              10 个章节，从数组到并查集。每章包含定义、应用、交互演示和 4 道练习，
+              代码可以直接在浏览器里运行。
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -162,7 +162,7 @@ export function HomePage() {
                 className="btn btn-primary btn-lg"
                 href={`#/chapter/${nextChapter.id}/practice`}
               >
-                {hasStarted ? `继续学习 · ${nextChapter.title}` : '开始练习 · 数组'}
+                {hasStarted ? `继续练习 · ${nextChapter.title}` : '开始练习 · 数组'}
                 <ArrowRight size={15} />
               </a>
               <button
@@ -172,7 +172,7 @@ export function HomePage() {
                   document.getElementById('learning-path')?.scrollIntoView({ behavior: 'smooth' })
                 }
               >
-                查看学习路径
+                查看章节
               </button>
             </div>
 
@@ -200,21 +200,21 @@ export function HomePage() {
           {[
             {
               icon: Cpu,
-              title: '浏览器里的 Python',
-              text: 'Pyodide 把 CPython 编译成 WebAssembly。代码在你的浏览器里执行，不上传、不等待环境配置。',
-              tag: 'WASM',
+              title: '浏览器内运行',
+              text: '使用 Pyodide 在浏览器中运行 Python，不需要安装环境；代码不会上传到服务器。',
+              tag: '浏览器',
             },
             {
               icon: MousePointer2,
-              title: '每一步都看得见',
-              text: '栈怎么进出、堆怎么上浮、图怎么扩散。不是静态示意图，是能点、能改、会动的结构。',
-              tag: 'INTERACTIVE',
+              title: '交互演示',
+              text: '数组、栈、队列、树、图等结构都可以直接操作，观察每一步变化。',
+              tag: '交互',
             },
             {
               icon: ListChecks,
-              title: '测试就是反馈',
-              text: '每个练习都有多组用例，逐条显示通过与否和失败原因。全部通过，自动记录进度。',
-              tag: 'FEEDBACK',
+              title: '自动测试',
+              text: '每道练习包含多组测试，显示通过情况和失败原因，全部通过后记录进度。',
+              tag: '测试',
             },
           ].map((item, index) => {
             const Icon = item.icon;
@@ -244,19 +244,19 @@ export function HomePage() {
           <div>
             <div className="eyebrow flex items-center gap-2">
               <Sparkles size={11} className="text-mint/70" />
-              LEARNING PATH
+              章节
             </div>
             <h2 className="display mt-3 text-[30px] leading-tight text-mist-50 sm:text-[36px]">
-              一条从直觉到熟练的路径
+              10 个章节，40 道练习
             </h2>
             <p className="mt-2 max-w-[520px] text-[13px] leading-relaxed text-mist-500">
-              按顺序学最稳，也可以直接从你感兴趣的结构开始。每章包含定义、应用、交互演示与 4 道练习。
+              每章包含定义、应用、交互演示和 4 道练习。可以按顺序学习，也可以直接选择需要的章节。
             </p>
           </div>
           <div className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3">
             <div>
               <div className="font-mono text-[8px] uppercase tracking-[0.14em] text-mist-600">
-                OVERALL
+                总进度
               </div>
               <div className="mt-0.5 font-mono text-[16px] text-mist-100">{overall}%</div>
             </div>
@@ -311,7 +311,7 @@ export function HomePage() {
                           color,
                         }}
                       >
-                        继续学习
+                        继续练习
                       </span>
                     )}
                   </div>
@@ -346,10 +346,10 @@ export function HomePage() {
                     className="max-w-[160px]"
                   />
                   <span className="font-mono text-[8.5px] text-mist-600">
-                    {done}/{chapter.exercises.length} EX
+                    {done}/{chapter.exercises.length} 题
                   </span>
                   <span className="ml-auto font-mono text-[8.5px] text-mist-600">
-                    ~{chapter.minutes} MIN
+                    {chapter.minutes} 分钟
                   </span>
                 </div>
               </a>
@@ -367,19 +367,19 @@ export function HomePage() {
           />
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="eyebrow">NO SETUP REQUIRED</div>
+              <div className="eyebrow">开始使用</div>
               <h2 className="display mt-2.5 text-[26px] text-mist-50">
-                不需要装 Python，也不需要开 IDE。
+                不需要安装 Python，也不需要开 IDE。
               </h2>
               <p className="mt-2 max-w-[540px] text-[12.5px] leading-[1.8] text-mist-400">
-                打开一个章节，读五分钟，写十行代码。所有的运行、测试和进度记录都在这个页面里完成。
+                打开一个章节即可阅读和写代码。运行、测试和进度记录都在页面里完成。
               </p>
             </div>
             <a
               className="btn btn-primary btn-lg shrink-0"
               href={`#/chapter/${nextChapter.id}/practice`}
             >
-              {hasStarted ? '继续下一道练习' : '现在就写第一行'}
+              {hasStarted ? '继续下一道练习' : '开始练习'}
               <ArrowRight size={15} />
             </a>
           </div>

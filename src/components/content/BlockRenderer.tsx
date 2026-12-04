@@ -6,19 +6,19 @@ import { InlineText } from '../ui/InlineText';
 const noteMeta = {
   key: {
     icon: KeyRound,
-    label: '关键直觉',
+    label: '要点',
     className: 'callout-key',
     color: 'text-mint',
   },
   tip: {
     icon: Sparkles,
-    label: '小技巧',
+    label: '提示',
     className: 'callout-tip',
     color: 'text-sky',
   },
   warn: {
     icon: AlertTriangle,
-    label: '别踩坑',
+    label: '注意',
     className: 'callout-warn',
     color: 'text-amber',
   },

@@ -8,13 +8,13 @@ const hashChapter: Chapter = {
   level: '核心',
   accent: 'rose',
   minutes: 25,
-  tagline: '用哈希函数，把查找变成一次跳转。',
+  tagline: '通过哈希函数快速查找的键值结构。',
   summary:
-    '从哈希函数、冲突处理到 Python dict / set，理解平均 O(1) 从何而来，以及它最坏什么时候退化。',
+    '从哈希函数、冲突处理到 Python dict / set，理解平均 O(1) 查找。',
   definition: {
     lead: '哈希表先用哈希函数把 key 变成一个桶的下标，再把 value 放进去。理想情况下，查找不需要遍历，直接跳到对应的桶。',
     blocks: [
-      { type: 'h', text: '一句话模型' },
+      { type: 'h', text: '基本模型' },
       {
         type: 'p',
         text: '哈希表的核心是映射：`key → 哈希值 → 桶下标`。两个不同的 key 可能落到同一个桶，这叫**哈希冲突**。冲突无法完全避免，工程上用链地址法或开放寻址法处理。',

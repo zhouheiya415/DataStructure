@@ -24,11 +24,11 @@ function NotFoundPage() {
   return (
     <div className="flex min-h-[62vh] flex-col items-center justify-center text-center">
       <div className="font-mono text-[10px] tracking-[0.2em] text-mist-600">
-        404 / LOST IN THE TREE
+        404
       </div>
-      <h1 className="display mt-4 text-[34px] text-mist-50 sm:text-[42px]">这个页面不在树里</h1>
+      <h1 className="display mt-4 text-[34px] text-mist-50 sm:text-[42px]">没有找到这个页面</h1>
       <p className="mt-2 max-w-[400px] text-[13px] leading-relaxed text-mist-500">
-        你访问的地址没有对应的节点。回到根节点重新出发吧。
+        你访问的地址不存在。
       </p>
       <div className="mt-7 flex gap-2">
         <a href="#/" className="btn btn-primary">
@@ -81,7 +81,7 @@ export default function App() {
     } else if (route.name === 'cheatsheet') {
       document.title = '复杂度速查表 · PyStruct';
     } else {
-      document.title = 'PyStruct · 数据结构 Python 训练场';
+      document.title = 'PyStruct · Python 数据结构练习';
     }
   }, [routeKey(route)]);
 

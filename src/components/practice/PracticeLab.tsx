@@ -87,7 +87,7 @@ export function PracticeLab({
                   className="font-mono text-[9px] tracking-[0.14em]"
                   style={{ color: active ? 'var(--accent)' : 'var(--text-3)' }}
                 >
-                  EX {String(index + 1).padStart(2, '0')}
+                  第 {index + 1} 题
                 </span>
                 {done ? (
                   <span className="flex h-4 w-4 items-center justify-center rounded-full bg-mint/15 text-mint">
@@ -210,7 +210,7 @@ function ExerciseWorkspace({
               className="font-mono text-[10px] tracking-[0.14em]"
               style={{ color: 'var(--accent)' }}
             >
-              练习 {String(exerciseIndex + 1).padStart(2, '0')}
+              第 {exerciseIndex + 1} 题
             </span>
             <span className="h-3 w-px bg-white/10" />
             <DifficultyBadge difficulty={exercise.difficulty} />
@@ -351,7 +351,7 @@ function ExerciseWorkspace({
             <div className="animate-fade-in space-y-2.5">
               <div className="flex items-start gap-2 rounded-lg border border-white/[0.07] bg-white/[0.025] px-3 py-2 text-[10.5px] leading-relaxed text-mist-500">
                 <AlertTriangle size={12} className="mt-0.5 shrink-0 text-amber/70" />
-                先自己写一遍再看答案。看懂不等于会写，合上答案再默写一次。
+                建议先独立完成后，再看参考实现。
               </div>
               <CodeBlock code={exercise.solution} caption="reference.py" />
               {exercise.solutionNote && (
@@ -387,7 +387,7 @@ function ExerciseWorkspace({
             </button>
           ) : (
             <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-mist-600">
-              Chapter complete
+              本章完成
             </span>
           )}
         </div>
@@ -673,7 +673,7 @@ function ResultPanel({
                   </span>
                   全部用例通过
                 </div>
-                <span className="font-mono text-[9px] text-mint/70">进度已记录 +1</span>
+                <span className="font-mono text-[9px] text-mint/70">进度已更新</span>
               </div>
             )}
 

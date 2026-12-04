@@ -8,13 +8,13 @@ const heapChapter: Chapter = {
   level: '核心',
   accent: 'amber',
   minutes: 24,
-  tagline: '永远把最小（或最大）的那个放在最上面。',
+  tagline: '维护极值的完全二叉树。',
   summary:
-    '用完全二叉树与数组实现优先队列，掌握上浮、下沉、heapq 与 Top-K 问题的标准解法。',
+    '用完全二叉树与数组实现优先队列，练习 heapq 与 Top-K。',
   definition: {
     lead: '堆是一棵「完全二叉树 + 偏序」的结构：每个父节点都不大于（小顶堆）或不小于（大顶堆）它的孩子。它不保证整体有序，只保证堆顶是极值。',
     blocks: [
-      { type: 'h', text: '一句话模型' },
+      { type: 'h', text: '基本模型' },
       {
         type: 'p',
         text: '堆不追求「全部排好」，只维护一条局部规则：父节点 ≤ 子节点（小顶堆）。这条规则足够让最小值稳定地待在根上，也足够让插入和弹出在 O(log n) 内完成。',

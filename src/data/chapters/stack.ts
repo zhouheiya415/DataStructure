@@ -8,13 +8,13 @@ const stackChapter: Chapter = {
   level: '基础',
   accent: 'amber',
   minutes: 20,
-  tagline: '后进先出，把最近发生的事情放在手边。',
+  tagline: '后进先出（LIFO）的线性结构。',
   summary:
-    '用 LIFO 解决括号匹配、表达式求值和单调栈问题，理解「最近的、未完成的、可撤销的」为什么总想到栈。',
+    '用 LIFO 解决括号匹配、表达式求值和单调栈问题，练习 Python list 作为栈的用法。',
   definition: {
-    lead: '栈只允许在一端进出：最后压入的元素最先弹出。它像一摞盘子，你只能从顶部拿取，也只在顶部放回。',
+    lead: '栈只允许在一端进出：最后压入的元素最先弹出。入栈和出栈都只发生在栈顶。',
     blocks: [
-      { type: 'h', text: '一句话模型' },
+      { type: 'h', text: '基本模型' },
       {
         type: 'p',
         text: '栈是**后进先出（LIFO, Last In First Out）**的线性结构。所有操作都围绕栈顶进行，所以入栈、出栈、查看栈顶都是 O(1)。',

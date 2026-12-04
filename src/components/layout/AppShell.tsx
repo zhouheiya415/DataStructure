@@ -17,9 +17,9 @@ import { Logo } from '../ui/Logo';
 import { ProgressBar } from '../ui/ProgressBar';
 
 const GROUP_RANGES = [
-  { label: '基础', start: 0, end: 3, hint: '先建立直觉' },
-  { label: '核心', start: 3, end: 7, hint: '面试高频' },
-  { label: '进阶', start: 7, end: 10, hint: '拉开差距' },
+  { label: '基础', start: 0, end: 3 },
+  { label: '核心', start: 3, end: 7 },
+  { label: '进阶', start: 7, end: 10 },
 ];
 
 function SidebarContent({
@@ -60,9 +60,9 @@ function SidebarContent({
       <nav className="no-scrollbar mt-5 flex-1 overflow-y-auto px-3 pb-6" aria-label="章节导航">
         <div className="mb-2 flex items-center justify-between px-2">
           <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-mist-600">
-            学习路径
+            章节
           </span>
-          <span className="font-mono text-[8px] text-mist-600">10 CHAPTERS</span>
+          <span className="font-mono text-[8px] text-mist-600">10 章</span>
         </div>
 
         <div className="space-y-4">
@@ -73,7 +73,6 @@ function SidebarContent({
                   {group.label}
                 </span>
                 <span className="h-px flex-1 bg-white/[0.05]" />
-                <span className="font-mono text-[7.5px] text-mist-600/70">{group.hint}</span>
               </div>
               <div className="space-y-0.5">
                 {chapters.slice(group.start, group.end).map((chapter) => {
@@ -251,15 +250,15 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
           <div className="flex items-center gap-2.5">
             <span className="h-1 w-1 rounded-full bg-mint/70" />
             <span className="text-[11px] text-mist-500">
-              PyStruct · 用 Python 把结构写出来
+              PyStruct · Python 数据结构练习
             </span>
           </div>
           <div className="flex items-center gap-4 font-mono text-[9px] text-mist-600">
-            <span>10 CHAPTERS</span>
+            <span>10 个章节</span>
             <span className="text-white/15">/</span>
-            <span>{totalExercises} EXERCISES</span>
+            <span>{totalExercises} 道练习</span>
             <span className="text-white/15">/</span>
-            <span>100% IN BROWSER</span>
+            <span>浏览器内运行</span>
           </div>
         </footer>
       </div>

@@ -8,13 +8,13 @@ const unionFindChapter: Chapter = {
   level: '进阶',
   accent: 'mint',
   minutes: 22,
-  tagline: '只回答一个问题：我们是不是一伙的？',
+  tagline: '维护不相交集合的连通性结构。',
   summary:
-    '用父指针森林维护动态连通性，掌握路径压缩与按大小合并，解决连通分量、冗余连接与 Kruskal。',
+    '练习维护动态连通性的并查集，掌握路径压缩与按大小合并。',
   definition: {
-    lead: '并查集（Disjoint Set Union）维护一组不相交的集合，只支持两种操作：找到元素所属的集合（find），把两个集合合并（union）。它不关心集合内部长什么样，只关心谁和谁连通。',
+    lead: '并查集（Disjoint Set Union）维护一组不相交的集合，只支持两种操作：找到元素所属的集合（find），把两个集合合并（union）。它只维护集合的归属关系，不保存集合内部的顺序。',
     blocks: [
-      { type: 'h', text: '一句话模型' },
+      { type: 'h', text: '基本模型' },
       {
         type: 'p',
         text: '每个集合用一棵树表示，树的根就是集合的代表元。`find(x)` 沿父指针一路走到根；`union(a, b)` 把一棵树的根挂到另一棵树的根下面。判断两个元素是否连通，只需比较它们的根是否相同。',

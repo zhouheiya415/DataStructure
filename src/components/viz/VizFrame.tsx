@@ -31,7 +31,7 @@ export function VizFrame({
           </div>
           <span className="chip chip-accent !text-[9px]">
             <span className="h-1 w-1 rounded-full" style={{ background: 'var(--accent)' }} />
-            LIVE
+            可操作
           </span>
         </div>
         {hint && <p className="mt-1.5 text-[10.5px] leading-relaxed text-mist-500">{hint}</p>}

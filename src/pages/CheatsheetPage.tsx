@@ -64,13 +64,14 @@ export function CheatsheetPage() {
       <header className="relative pb-8 pt-2">
         <div className="eyebrow flex items-center gap-2">
           <Sparkles size={11} className="text-mint/70" />
-          REFERENCE · 10 STRUCTURES
+          速查表 · 10 种结构
         </div>
         <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="display max-w-[640px] text-[38px] leading-[1.12] text-mist-50 sm:text-[48px]">
-              一页看懂，
-              <span className="text-mint">何时用什么。</span>
+              数据结构
+              <br />
+              <span className="text-mint">速查表。</span>
             </h1>
             <p className="mt-3 max-w-[600px] text-[13.5px] leading-[1.85] text-mist-400">
               下面是最常用的 10 种结构在 Python 里的对应实现、平均复杂度和典型场景。
@@ -78,7 +79,7 @@ export function CheatsheetPage() {
             </p>
           </div>
           <div className="flex shrink-0 gap-2">
-            <span className="chip">AVG. COMPLEXITY</span>
+            <span className="chip">平均复杂度</span>
             <span className="chip">PYTHON 3.12</span>
           </div>
         </div>
@@ -89,7 +90,7 @@ export function CheatsheetPage() {
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-mint" />
             <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-mist-400">
-              structure index
+              结构索引
             </span>
           </div>
           <span className="font-mono text-[8.5px] text-mist-600">
@@ -170,11 +171,11 @@ export function CheatsheetPage() {
       <section className="mt-12">
         <div className="mb-5 flex items-end justify-between gap-3">
           <div>
-            <div className="eyebrow">DECISION GUIDE</div>
+            <div className="eyebrow">选型参考</div>
             <h2 className="display mt-2 text-[26px] text-mist-50">按问题选结构</h2>
           </div>
           <span className="hidden font-mono text-[8.5px] text-mist-600 sm:block">
-            8 QUESTIONS · 8 STRUCTURES
+            8 个问题
           </span>
         </div>
         <div className="grid gap-2.5 sm:grid-cols-2">
@@ -221,11 +222,11 @@ export function CheatsheetPage() {
       <section className="mt-12">
         <div className="mb-5 flex items-end justify-between gap-3">
           <div>
-            <div className="eyebrow">SNIPPETS</div>
-            <h2 className="display mt-2 text-[26px] text-mist-50">四段最常用的模板</h2>
+            <div className="eyebrow">常用代码</div>
+            <h2 className="display mt-2 text-[26px] text-mist-50">四个常用模板</h2>
           </div>
           <span className="hidden font-mono text-[8.5px] text-mist-600 sm:block">
-            COPY &amp; PASTE READY
+            可直接复制
           </span>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
