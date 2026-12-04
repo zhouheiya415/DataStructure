@@ -99,23 +99,38 @@ src/
 
 ## 部署
 
-仓库提供两种 GitHub Pages 发布方式：
+### Vercel（推荐，支持私有仓库）
 
-### 方式 A：静态分支（设置项最少）
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzhouheiya415%2FDataStructure)
 
-仓库里已经有一个只包含构建产物的 `gh-pages` 分支。在 **Settings → Pages → Build and deployment** 中选择：
+也可以手动导入：
 
-- Source: **Deploy from a branch**
-- Branch: **gh-pages**
-- Folder: **/ (root)**
+1. 登录 [Vercel](https://vercel.com)，点击 **Add New → Project**
+2. 在 **Import Git Repository** 中授权并选择 `zhouheiya415/DataStructure`
+3. Framework Preset 选择 **Vite**（通常会自动识别）
+4. Build Command 保持 `npm run build`，Output Directory 保持 `dist`
+5. 不需要环境变量，直接 **Deploy**
 
-保存后等待 1–2 分钟，即可访问 `https://<用户名>.github.io/DataStructure/`。
+`vercel.json` 已经写好了构建配置。部署完成后会得到 `https://<project>.vercel.app` 地址；之后推送到 `main` 会自动重新部署。
 
-### 方式 B：GitHub Actions
+如果用 CLI：
 
-使用 `.github/workflows/deploy.yml`：把 Source 设为 **GitHub Actions**，推送到 `main` 后会自动构建发布。
+```bash
+npm i -g vercel
+vercel login
+vercel --prod
+```
 
-也可以把 `npm run build` 生成的 `dist/` 部署到任意静态托管。项目使用 hash 路由与相对资源路径，不依赖服务器重写规则。
+### GitHub Pages
+
+GitHub Pages 需要仓库为公开，或当前账户方案支持私有仓库 Pages。仓库已包含两种可选方式：
+
+- **静态分支**：Settings → Pages → Source 选择 **Deploy from a branch**，Branch 选 **gh-pages**，Folder 选 **/ (root)**。
+- **GitHub Actions**：Source 选择 **GitHub Actions**，推送到 `main` 后运行 `.github/workflows/deploy.yml`。
+
+### 任意静态托管
+
+把 `npm run build` 生成的 `dist/` 部署到任意静态托管即可。项目使用 hash 路由与相对资源路径，不依赖服务器重写规则。
 
 ## 验证
 
