@@ -99,7 +99,21 @@ src/
 
 ## 部署
 
-仓库内置 GitHub Pages 工作流 `.github/workflows/deploy.yml`。在 GitHub 仓库的 **Settings → Pages → Build and deployment** 中把 Source 设为 **GitHub Actions**，之后推送到 `main` 会自动构建并发布。
+仓库提供两种 GitHub Pages 发布方式：
+
+### 方式 A：静态分支（设置项最少）
+
+仓库里已经有一个只包含构建产物的 `gh-pages` 分支。在 **Settings → Pages → Build and deployment** 中选择：
+
+- Source: **Deploy from a branch**
+- Branch: **gh-pages**
+- Folder: **/ (root)**
+
+保存后等待 1–2 分钟，即可访问 `https://<用户名>.github.io/DataStructure/`。
+
+### 方式 B：GitHub Actions
+
+使用 `.github/workflows/deploy.yml`：把 Source 设为 **GitHub Actions**，推送到 `main` 后会自动构建发布。
 
 也可以把 `npm run build` 生成的 `dist/` 部署到任意静态托管。项目使用 hash 路由与相对资源路径，不依赖服务器重写规则。
 
