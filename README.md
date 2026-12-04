@@ -2,6 +2,8 @@
 
 一个在浏览器里学、练数据结构的交互式网站。10 个章节，从数组到并查集；每章都有「定义 → 应用 → 可交互演示 → 4 道代码练习」的完整路径。
 
+**在线体验**：<https://zhouheiya415.github.io/DataStructure/>
+
 练习不需要安装 Python：代码在浏览器内通过 Pyodide 执行，测试逐条反馈，进度自动保存。
 
 ![PyStruct 首页](docs/home.png)
@@ -99,7 +101,19 @@ src/
 
 ## 部署
 
-### Vercel（推荐，支持私有仓库）
+### GitHub Pages（当前线上版本）
+
+站点已经通过 `gh-pages` 分支发布：<https://zhouheiya415.github.io/DataStructure/>。
+
+配置位置：**Settings → Pages → Build and deployment**
+
+- Source: **Deploy from a branch**
+- Branch: **gh-pages**
+- Folder: **/ (root)**
+
+`main` 是源码分支，不要选它作为 Pages 发布源；浏览器不能直接运行 TypeScript。
+
+### Vercel（可选，支持私有仓库）
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fzhouheiya415%2FDataStructure)
 
@@ -113,20 +127,35 @@ src/
 
 `vercel.json` 已经写好了构建配置。部署完成后会得到 `https://<project>.vercel.app` 地址；之后推送到 `main` 会自动重新部署。
 
-如果用 CLI：
+### 自定义域（可选）
 
-```bash
-npm i -g vercel
-vercel login
-vercel --prod
-```
+自定义域是让你用自己的域名访问站点，例如把
 
-### GitHub Pages
+`https://zhouheiya415.github.io/DataStructure/`
 
-GitHub Pages 需要仓库为公开，或当前账户方案支持私有仓库 Pages。仓库已包含两种可选方式：
+变成
 
-- **静态分支**：Settings → Pages → Source 选择 **Deploy from a branch**，Branch 选 **gh-pages**，Folder 选 **/ (root)**。
-- **GitHub Actions**：Source 选择 **GitHub Actions**，推送到 `main` 后运行 `.github/workflows/deploy.yml`。
+`https://ds.example.com/`
+
+需要的条件：
+
+1. 拥有一个域名（需要向域名注册商购买；已有域名则只需添加子域名，不额外付费）
+2. 能修改该域名的 DNS 记录
+3. GitHub Pages 的 HTTPS 证书由 GitHub 免费签发
+
+以最常见的子域名 `ds.example.com` 为例：
+
+1. 在 DNS 服务商添加一条 **CNAME** 记录：
+   - 主机记录：`ds`
+   - 记录值：`zhouheiya415.github.io`
+2. 回到 **Settings → Pages → Custom domain**，填入 `ds.example.com` 并保存
+3. 等待 DNS 检查通过，再勾选 **Enforce HTTPS**
+
+注意：
+
+- 如果是根域名（如 `example.com`），需要配置 GitHub Pages 的 A 记录，比子域名复杂一些；建议先用子域名。
+- 使用 `gh-pages` 分支发布时，建议在分支根目录添加一个 `CNAME` 文件，内容为你的域名，避免后续部署覆盖自定义域配置。
+- 项目使用相对资源路径和 hash 路由，配置自定义域后不需要重新构建或改代码。
 
 ### 任意静态托管
 
