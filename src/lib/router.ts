@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 export type Route =
   | { name: 'home' }
   | { name: 'cheatsheet' }
+  | { name: 'records' }
   | {
       name: 'chapter';
       chapterId: string;
@@ -17,6 +18,7 @@ export function parseRoute(hash: string): Route {
 
   const parts = raw.split('/').filter(Boolean);
   if (parts[0] === 'cheatsheet') return { name: 'cheatsheet' };
+  if (parts[0] === 'records') return { name: 'records' };
 
   if (parts[0] === 'chapter' && parts[1]) {
     const chapterId = decodeURIComponent(parts[1]);

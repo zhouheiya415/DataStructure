@@ -126,3 +126,14 @@ export interface RunResult {
   tests: TestResult[];
   durationMs: number;
 }
+
+export interface AttemptRecord {
+  id: string;
+  exerciseId: string;
+  chapterId: string;
+  passed: boolean;
+  passedCount: number;
+  totalCount: number;
+  createdAt: string;
+  durationMs: number;
+}

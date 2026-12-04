@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { AppShell } from './components/layout/AppShell';
 import { CheatsheetPage } from './pages/CheatsheetPage';
 import { HomePage } from './pages/HomePage';
+import { RecordsPage } from './pages/RecordsPage';
 import { chapterById } from './data/chapters';
 import { useRoute, routeKey, type Route } from './lib/router';
 
@@ -45,6 +46,7 @@ function NotFoundPage() {
 function Page({ route }: { route: Route }) {
   if (route.name === 'home') return <HomePage />;
   if (route.name === 'cheatsheet') return <CheatsheetPage />;
+  if (route.name === 'records') return <RecordsPage />;
   if (route.name === 'chapter') {
     return (
       <Suspense fallback={<RouteLoading />}>
@@ -80,6 +82,8 @@ export default function App() {
         : '未找到章节 · PyStruct';
     } else if (route.name === 'cheatsheet') {
       document.title = '复杂度速查表 · PyStruct';
+    } else if (route.name === 'records') {
+      document.title = '学习记录 · PyStruct';
     } else {
       document.title = 'PyStruct · Python 数据结构练习';
     }

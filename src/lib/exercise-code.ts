@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Exercise } from '../data/types';
+import { CODE_STORAGE_PREFIX } from './storage-keys';
 import { readText, writeText } from './utils';
 
-const PREFIX = 'pystruct:code:v1:';
-
 export function useExerciseCode(exercise: Exercise) {
-  const storageKey = `${PREFIX}${exercise.id}`;
+  const storageKey = `${CODE_STORAGE_PREFIX}${exercise.id}`;
   const [code, setCode] = useState<string>(() => readText(storageKey, exercise.starter));
   const [saved, setSaved] = useState(true);
 

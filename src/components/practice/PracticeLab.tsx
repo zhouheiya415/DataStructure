@@ -176,9 +176,20 @@ function ExerciseWorkspace({
       );
       if (!aliveRef.current) return;
       setResult({ kind: mode, result: next });
-      if (mode === 'test' && next.ok) {
-        progress.markComplete(exercise.id);
-        setView('tests');
+      if (mode === 'test') {
+        progress.recordAttempt({
+          exerciseId: exercise.id,
+          chapterId: chapter.id,
+          passed: next.ok,
+          passedCount: next.tests.filter((test) => test.passed).length,
+          totalCount: exercise.tests.length,
+          createdAt: new Date().toISOString(),
+          durationMs: next.durationMs,
+        });
+        if (next.ok) {
+          progress.markComplete(exercise.id);
+          setView('tests');
+        }
       }
     } catch (error) {
       if (!aliveRef.current) return;

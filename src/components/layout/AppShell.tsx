@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import {
   ArrowUpRight,
   Check,
+  History,
   Menu,
   ShieldCheck,
   Table2,
@@ -25,10 +26,12 @@ const GROUP_RANGES = [
 function SidebarContent({
   activeChapterId,
   activeCheatsheet,
+  activeRecords,
   onNavigate,
 }: {
   activeChapterId: string | null;
   activeCheatsheet: boolean;
+  activeRecords: boolean;
   onNavigate?: () => void;
 }) {
   const progress = useProgress();
@@ -134,6 +137,23 @@ function SidebarContent({
 
       <div className="border-t border-white/[0.07] p-3">
         <a
+          href="#/records"
+          onClick={onNavigate}
+          className={cn(
+            'mb-1 flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] transition-colors',
+            activeRecords
+              ? 'bg-white/[0.06] text-mist-100'
+              : 'text-mist-400 hover:bg-white/[0.035] hover:text-mist-200',
+          )}
+          aria-current={activeRecords ? 'page' : undefined}
+        >
+          <History size={13} className={activeRecords ? 'text-mint' : 'text-mist-500'} />
+          学习记录
+          <span className="ml-auto font-mono text-[8px] text-mist-600">
+            {progress.totalCompleted}/{totalExercises}
+          </span>
+        </a>
+        <a
           href="#/cheatsheet"
           onClick={onNavigate}
           className={cn(
@@ -175,6 +195,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
   const [open, setOpen] = useState(false);
   const activeChapterId = route.name === 'chapter' ? route.chapterId : null;
   const activeCheatsheet = route.name === 'cheatsheet';
+  const activeRecords = route.name === 'records';
 
   useEffect(() => {
     setOpen(false);
@@ -198,6 +219,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
         <SidebarContent
           activeChapterId={activeChapterId}
           activeCheatsheet={activeCheatsheet}
+          activeRecords={activeRecords}
         />
       </aside>
 
@@ -221,6 +243,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
             <SidebarContent
               activeChapterId={activeChapterId}
               activeCheatsheet={activeCheatsheet}
+              activeRecords={activeRecords}
               onNavigate={() => setOpen(false)}
             />
           </div>
