@@ -2,7 +2,13 @@ import { useEffect, useRef } from 'react';
 import { basicSetup } from 'codemirror';
 import { EditorState, Prec } from '@codemirror/state';
 import { EditorView, keymap } from '@codemirror/view';
-import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
+import { insertNewlineAndIndent } from '@codemirror/commands';
+import {
+  HighlightStyle,
+  indentOnInput,
+  indentUnit,
+  syntaxHighlighting,
+} from '@codemirror/language';
 import { python } from '@codemirror/lang-python';
 import { tags } from '@lezer/highlight';
 
@@ -50,6 +56,8 @@ export function CodeEditor({ value, onChange, onRun, onTest, ariaLabel }: CodeEd
         extensions: [
           basicSetup,
           python(),
+          indentUnit.of('    '),
+          indentOnInput(),
           EditorView.lineWrapping,
           EditorView.contentAttributes.of({
             'aria-label': ariaLabel ?? 'Python 代码编辑器',
@@ -60,6 +68,10 @@ export function CodeEditor({ value, onChange, onRun, onTest, ariaLabel }: CodeEd
           syntaxHighlighting(highlightStyle),
           Prec.highest(
             keymap.of([
+              {
+                key: 'Enter',
+                run: insertNewlineAndIndent,
+              },
               {
                 key: 'Mod-Enter',
                 preventDefault: true,
