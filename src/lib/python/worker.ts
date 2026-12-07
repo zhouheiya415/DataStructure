@@ -10,6 +10,7 @@ type WorkerRequest = {
   code: string;
   setup?: string;
   tests: { name: string; code: string }[];
+  complexity: { name: string; code: string; maxMs: number }[];
 };
 
 type PyodideLike = {
@@ -59,6 +60,7 @@ scope.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       message.code,
       JSON.stringify(message.tests ?? []),
       message.setup ?? '',
+      JSON.stringify(message.complexity ?? []),
     );
     evaluate.destroy();
     const parsed = JSON.parse(String(raw));

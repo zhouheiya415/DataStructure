@@ -11,6 +11,7 @@ import {
   Code2,
   Eye,
   FileCode2,
+  Gauge,
   Lightbulb,
   ListChecks,
   Loader2,
@@ -31,6 +32,7 @@ import { InlineText } from '../ui/InlineText';
 import { DifficultyBadge, ProgressBar } from '../ui/ProgressBar';
 
 type ResultState = { kind: 'run' | 'test'; result: RunResult } | null;
+type ResultView = 'tests' | 'complexity' | 'output';
 
 export function PracticeLab({
   chapter,
@@ -148,7 +150,7 @@ function ExerciseWorkspace({
   const progress = useProgress();
   const { code, setCode, reset, saved } = useExerciseCode(exercise);
   const [result, setResult] = useState<ResultState>(null);
-  const [view, setView] = useState<'tests' | 'output'>('tests');
+  const [view, setView] = useState<ResultView>('tests');
   const [running, setRunning] = useState(false);
   const [runError, setRunError] = useState<string | null>(null);
   const [showHints, setShowHints] = useState(false);
@@ -168,27 +170,36 @@ function ExerciseWorkspace({
     setRunError(null);
     setResult(null);
     setView(mode === 'test' ? 'tests' : 'output');
+    const complexityChecks = exercise.complexity?.checks ?? [];
     try {
       const next = await runner.run(
         code,
         mode === 'test' ? exercise.tests : [],
         exercise.testSetup ?? '',
+        mode === 'test' ? complexityChecks : [],
       );
       if (!aliveRef.current) return;
       setResult({ kind: mode, result: next });
       if (mode === 'test') {
+        const fullyPassed = next.ok && next.complexityOk;
+        const complexityResults = next.complexity ?? [];
         progress.recordAttempt({
           exerciseId: exercise.id,
           chapterId: chapter.id,
-          passed: next.ok,
+          passed: fullyPassed,
           passedCount: next.tests.filter((test) => test.passed).length,
           totalCount: exercise.tests.length,
           createdAt: new Date().toISOString(),
           durationMs: next.durationMs,
+          complexityPassed: complexityChecks.length > 0 ? next.complexityOk : undefined,
+          complexityPassedCount: complexityResults.filter((check) => check.passed).length,
+          complexityTotalCount: complexityChecks.length,
         });
-        if (next.ok) {
+        if (fullyPassed) {
           progress.markComplete(exercise.id);
           setView('tests');
+        } else if (next.ok && !next.complexityOk) {
+          setView('complexity');
         }
       }
     } catch (error) {
@@ -316,6 +327,26 @@ function ExerciseWorkspace({
                   {constraint}
                 </span>
               ))}
+            </div>
+          </div>
+        )}
+
+        {exercise.complexity && (
+          <div className="mt-5">
+            <div className="eyebrow mb-2">复杂度要求</div>
+            <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="chip chip-accent">
+                  <Gauge size={9} />
+                  {exercise.complexity.label}
+                </span>
+                <span className="text-[10.5px] leading-relaxed text-mist-500">
+                  {exercise.complexity.note ?? '使用大规模输入检查运行时间，超过预算会判定为未通过。'}
+                </span>
+              </div>
+              <div className="mt-1.5 font-mono text-[8.5px] text-mist-600">
+                {exercise.complexity.checks.length} 项耗时检查
+              </div>
             </div>
           </div>
         )}
@@ -528,8 +559,8 @@ function ResultPanel({
   runner: Runner;
   exercise: Exercise;
   result: ResultState;
-  view: 'tests' | 'output';
-  setView: (view: 'tests' | 'output') => void;
+  view: ResultView;
+  setView: (view: ResultView) => void;
   running: boolean;
   runError: string | null;
   onRetry: () => void;
@@ -614,7 +645,12 @@ function ResultPanel({
           <Terminal size={15} className="mt-0.5 text-mist-500" />
           <div>
             <div className="text-[11.5px] text-mist-300">
-              写好代码后，点击<span className="mx-1 text-mist-100">运行测试</span>检查 {exercise.tests.length} 条用例。
+              写好代码后，点击<span className="mx-1 text-mist-100">运行测试</span>检查{' '}
+              {exercise.tests.length} 条用例
+              {exercise.complexity
+                ? `和 ${exercise.complexity.checks.length} 项复杂度检查`
+                : ''}
+              。
             </div>
             <p className="mt-1 text-[10.5px] leading-relaxed text-mist-500">
               测试会在同一个命名空间里依次执行。全部通过后，这道题会自动记入进度。
@@ -629,6 +665,10 @@ function ResultPanel({
   const passed = data.tests.filter((test) => test.passed).length;
   const hasTests = data.tests.length > 0;
   const hasOutput = data.stdout.trim().length > 0;
+  const complexityResults = data.complexity ?? [];
+  const hasComplexity = complexityResults.length > 0;
+  const complexityPassed = complexityResults.filter((check) => check.passed).length;
+  const fullyPassed = !data.error && data.ok && (data.complexityOk ?? true);
 
   return (
     <div className="border-t border-white/[0.07]">
@@ -651,6 +691,28 @@ function ResultPanel({
             </span>
           )}
         </button>
+        {hasComplexity && (
+          <button
+            type="button"
+            onClick={() => setView('complexity')}
+            className={cn(
+              'flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-[10px] transition-colors',
+              view === 'complexity'
+                ? 'bg-white/[0.06] text-mist-100'
+                : 'text-mist-500 hover:text-mist-300',
+            )}
+          >
+            <Gauge size={11} />
+            复杂度
+            <span
+              className={
+                complexityPassed === complexityResults.length ? 'text-mint' : 'text-amber'
+              }
+            >
+              {complexityPassed}/{complexityResults.length}
+            </span>
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setView('output')}
@@ -676,15 +738,34 @@ function ResultPanel({
           <div className="space-y-2">
             {data.error && <GlobalError error={data.error} />}
 
-            {!data.error && hasTests && passed === data.tests.length && (
+            {fullyPassed && hasTests && (
               <div className="animate-pop flex items-center justify-between gap-3 rounded-lg border border-mint/20 bg-mint/[0.06] px-3 py-2.5">
                 <div className="flex items-center gap-2 text-[12px] font-medium text-mint">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-mint text-[#06130d]">
                     <Check size={12} strokeWidth={3} />
                   </span>
                   全部用例通过
+                  {hasComplexity && (
+                    <span className="font-normal text-mint/75">· 复杂度检查通过</span>
+                  )}
                 </div>
                 <span className="font-mono text-[9px] text-mint/70">进度已更新</span>
+              </div>
+            )}
+
+            {!data.error && data.ok && hasComplexity && !data.complexityOk && (
+              <div className="flex items-start justify-between gap-3 rounded-lg border border-amber/20 bg-amber/[0.06] px-3 py-2.5">
+                <div className="flex items-start gap-2">
+                  <Gauge size={14} className="mt-0.5 shrink-0 text-amber" />
+                  <div>
+                    <div className="text-[12px] font-medium text-amber">
+                      正确性通过，但复杂度检查未通过
+                    </div>
+                    <p className="mt-0.5 text-[10.5px] leading-relaxed text-mist-400">
+                      这道题不会记为完成。切换到「复杂度」查看耗时，优化后重新运行测试。
+                    </p>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -742,6 +823,80 @@ function ResultPanel({
                 {data.stdout}
               </pre>
             )}
+          </div>
+        ) : view === 'complexity' ? (
+          <div className="space-y-2">
+            <div className="rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="chip chip-accent">
+                  <Gauge size={9} />
+                  {exercise.complexity?.label ?? '未设置'}
+                </span>
+                <span className="text-[10px] text-mist-500">
+                  基于大规模输入和耗时预算的近似检查
+                </span>
+              </div>
+              {exercise.complexity?.note && (
+                <p className="mt-1.5 text-[10px] leading-relaxed text-mist-500">
+                  {exercise.complexity.note}
+                </p>
+              )}
+            </div>
+
+            {data.error && <GlobalError error={data.error} />}
+
+            {complexityResults.length === 0 ? (
+              <div className="rounded-lg border border-white/[0.06] bg-white/[0.018] px-3 py-3 text-[11px] text-mist-500">
+                这次只运行了代码，没有执行复杂度检查。点击「运行测试」会同时检查。
+              </div>
+            ) : (
+              <ul className="space-y-1.5">
+                {complexityResults.map((check, index) => (
+                  <li
+                    key={index}
+                    className={cn(
+                      'rounded-lg border px-3 py-2',
+                      check.passed
+                        ? 'border-white/[0.06] bg-white/[0.018]'
+                        : 'border-amber/20 bg-amber/[0.04]',
+                    )}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={cn(
+                          'flex h-4 w-4 shrink-0 items-center justify-center rounded-full',
+                          check.passed ? 'bg-mint/15 text-mint' : 'bg-amber/15 text-amber',
+                        )}
+                      >
+                        {check.passed ? (
+                          <Check size={9} strokeWidth={3} />
+                        ) : (
+                          <AlertTriangle size={9} />
+                        )}
+                      </span>
+                      <span className="text-[11.5px] text-mist-200">{check.name}</span>
+                      <span className="ml-auto font-mono text-[9px] text-mist-600">
+                        {check.durationMs !== undefined
+                          ? `${Math.round(check.durationMs)} ms`
+                          : ''}
+                        {check.budgetMs !== undefined
+                          ? ` / 预算 ${Math.round(check.budgetMs)} ms`
+                          : ''}
+                      </span>
+                    </div>
+                    {!check.passed && check.message && (
+                      <pre className="mt-1.5 ml-6 whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.7] text-amber/90">
+                        {check.message}
+                      </pre>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <p className="px-1 text-[9px] leading-relaxed text-mist-600">
+              复杂度检查通过大规模输入的运行时间判断，不是形式化的复杂度证明；不同设备耗时会有差异。
+            </p>
           </div>
         ) : (
           <div>

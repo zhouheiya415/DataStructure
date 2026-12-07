@@ -1,4 +1,5 @@
 import type { Chapter } from '../types';
+import { complexityByExercise } from '../complexity';
 import arrayChapter from './array';
 import stackChapter from './stack';
 import queueChapter from './queue';
@@ -10,7 +11,7 @@ import graphChapter from './graph';
 import trieChapter from './trie';
 import unionFindChapter from './union-find';
 
-export const chapters: Chapter[] = [
+const baseChapters: Chapter[] = [
   arrayChapter,
   stackChapter,
   queueChapter,
@@ -22,6 +23,14 @@ export const chapters: Chapter[] = [
   trieChapter,
   unionFindChapter,
 ];
+
+export const chapters: Chapter[] = baseChapters.map((chapter) => ({
+  ...chapter,
+  exercises: chapter.exercises.map((exercise) => ({
+    ...exercise,
+    complexity: complexityByExercise[exercise.id] ?? exercise.complexity,
+  })),
+}));
 
 export const chapterById: ReadonlyMap<string, Chapter> = new Map(
   chapters.map((chapter) => [chapter.id, chapter]),

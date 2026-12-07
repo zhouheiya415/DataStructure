@@ -114,6 +114,16 @@ function parseHistory(value: unknown): AttemptRecord[] {
       totalCount: total,
       createdAt: candidate.createdAt,
       durationMs: duration,
+      complexityPassed:
+        typeof candidate.complexityPassed === 'boolean'
+          ? candidate.complexityPassed
+          : undefined,
+      complexityPassedCount: Number.isFinite(Number(candidate.complexityPassedCount))
+        ? Math.max(0, Math.floor(Number(candidate.complexityPassedCount)))
+        : undefined,
+      complexityTotalCount: Number.isFinite(Number(candidate.complexityTotalCount))
+        ? Math.max(0, Math.floor(Number(candidate.complexityTotalCount)))
+        : undefined,
     });
   }
   return records

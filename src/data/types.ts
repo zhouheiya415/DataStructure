@@ -56,6 +56,18 @@ export interface ExerciseTest {
   code: string;
 }
 
+export interface ComplexityCheck {
+  name: string;
+  maxMs: number;
+  code: string;
+}
+
+export interface ComplexitySpec {
+  label: string;
+  note?: string;
+  checks: ComplexityCheck[];
+}
+
 export interface Exercise {
   id: string;
   title: string;
@@ -68,6 +80,7 @@ export interface Exercise {
   starter: string;
   testSetup?: string;
   tests: ExerciseTest[];
+  complexity?: ComplexitySpec;
   hints: string[];
   solution: string;
   solutionNote?: string;
@@ -112,6 +125,7 @@ export interface TestResult {
   passed: boolean;
   message?: string;
   durationMs?: number;
+  budgetMs?: number;
 }
 
 export interface RunResult {
@@ -124,6 +138,8 @@ export interface RunResult {
     stage?: 'setup' | 'user' | 'test';
   } | null;
   tests: TestResult[];
+  complexity: TestResult[];
+  complexityOk: boolean;
   durationMs: number;
 }
 
@@ -136,4 +152,7 @@ export interface AttemptRecord {
   totalCount: number;
   createdAt: string;
   durationMs: number;
+  complexityPassed?: boolean;
+  complexityPassedCount?: number;
+  complexityTotalCount?: number;
 }

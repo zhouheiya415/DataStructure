@@ -355,6 +355,16 @@ export function RecordsPage() {
                     >
                       {attempt.passed ? '通过' : '未通过'}
                     </div>
+                    {typeof attempt.complexityPassed === 'boolean' && (
+                      <div
+                        className={cn(
+                          'mt-0.5 font-mono text-[8px]',
+                          attempt.complexityPassed ? 'text-mint/60' : 'text-amber',
+                        )}
+                      >
+                        复杂度{attempt.complexityPassed ? '通过' : '未通过'}
+                      </div>
+                    )}
                     <div className="mt-0.5 font-mono text-[8.5px] text-mist-600">
                       {attempt.passedCount}/{attempt.totalCount} · {formatDuration(attempt.durationMs)}
                     </div>

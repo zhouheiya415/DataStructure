@@ -105,7 +105,12 @@ export function usePythonRunner() {
   }, [start, rejectAll]);
 
   const run = useCallback(
-    (code: string, tests: { name: string; code: string }[], setup = '') =>
+    (
+      code: string,
+      tests: { name: string; code: string }[],
+      setup = '',
+      complexity: { name: string; code: string; maxMs: number }[] = [],
+    ) =>
       new Promise<RunResult>((resolve, reject) => {
         const worker = workerRef.current;
         if (!worker || status !== 'ready') {
@@ -127,7 +132,7 @@ export function usePythonRunner() {
         }, RUN_TIMEOUT_MS);
 
         pendingRef.current.set(id, { resolve, reject, timer });
-        worker.postMessage({ type: 'run', id, code, setup, tests });
+        worker.postMessage({ type: 'run', id, code, setup, tests, complexity });
       }),
     [status, rejectAll],
   );
